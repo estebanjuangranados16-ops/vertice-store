@@ -141,7 +141,7 @@ export default function MobileMenuDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[55] bg-black/60 backdrop-blur-sm md:hidden"
+            className="fixed inset-0 z-[55] bg-black/60 backdrop-blur-sm lg:hidden"
             onClick={onClose}
           />
 
@@ -155,7 +155,7 @@ export default function MobileMenuDrawer({
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', stiffness: 300, damping: 32, mass: 0.8 }}
-            className={`fixed left-0 top-0 bottom-0 z-[60] w-[85vw] max-w-[340px] flex flex-col shadow-2xl md:hidden overflow-hidden ${
+            className={`fixed left-0 top-0 bottom-0 z-[60] w-[85vw] max-w-[360px] flex flex-col shadow-2xl lg:hidden overflow-hidden ${
               isDarkMode ? 'bg-[#0A0A0A] text-white' : 'bg-white text-neutral-900'
             }`}
           >

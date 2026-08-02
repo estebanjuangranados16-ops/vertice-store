@@ -178,7 +178,7 @@ export default function MegaMenu({ isDarkMode, selectedNavCategory, onSelectCate
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             onMouseEnter={handleMouseEnterMenu}
             onMouseLeave={handleMouseLeaveMenu}
-            className={`absolute top-full left-1/2 -translate-x-1/2 mt-0 w-[960px] max-w-[calc(100vw-2rem)] border shadow-[0_24px_48px_-8px_rgba(0,0,0,0.22)] z-[60] overflow-hidden ${
+            className={`absolute top-full left-1/2 -translate-x-1/2 mt-0 w-[min(960px,calc(100vw-1rem))] border shadow-[0_24px_48px_-8px_rgba(0,0,0,0.22)] z-[60] overflow-hidden ${
               isDarkMode
                 ? 'bg-[#0D0D0D] border-white/8 text-white'
                 : 'bg-white border-neutral-200 text-neutral-900'
@@ -186,10 +186,10 @@ export default function MegaMenu({ isDarkMode, selectedNavCategory, onSelectCate
             role="navigation"
             aria-label="Menú de categorías"
           >
-            <div className="flex h-[420px]">
+            <div className="flex h-auto min-h-[320px] xl:h-[420px]">
 
               {/* Left: Category List Sidebar */}
-              <div className={`w-52 flex-shrink-0 border-r flex flex-col py-3 ${
+              <div className={`w-44 xl:w-52 flex-shrink-0 border-r flex flex-col py-3 ${
                 isDarkMode ? 'border-white/6 bg-[#0A0A0A]' : 'border-neutral-100 bg-neutral-50'
               }`}>
                 <p className={`px-5 pb-3 pt-1 text-[9px] font-black uppercase tracking-[0.2em] font-mono ${
@@ -275,8 +275,8 @@ export default function MegaMenu({ isDarkMode, selectedNavCategory, onSelectCate
                   transition={{ duration: 0.18, ease: 'easeOut' }}
                   className="flex-1 flex overflow-hidden"
                 >
-                  {/* Center: Hero Image */}
-                  <div className="w-56 flex-shrink-0 relative overflow-hidden">
+                  {/* Center: Hero Image — oculta en tablets medianas */}
+                  <div className="hidden lg:block w-48 xl:w-56 flex-shrink-0 relative overflow-hidden">
                     <img
                       src={hoveredCat.image}
                       alt={hoveredCat.label}
@@ -364,8 +364,8 @@ export default function MegaMenu({ isDarkMode, selectedNavCategory, onSelectCate
                     </button>
                   </div>
 
-                  {/* Far right: Trending column */}
-                  <div className={`w-40 flex-shrink-0 border-l px-5 py-6 flex flex-col gap-4 ${
+                  {/* Far right: Trending column — oculta en tablets */}
+                  <div className={`hidden xl:flex w-40 flex-shrink-0 border-l px-5 py-6 flex-col gap-4 ${
                     isDarkMode ? 'border-white/5' : 'border-neutral-100'
                   }`}>
                     <div className="flex items-center gap-1.5">

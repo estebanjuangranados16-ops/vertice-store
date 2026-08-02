@@ -768,13 +768,13 @@ export default function App() {
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="md:hidden p-2 cursor-pointer hover:text-orange-electric transition-colors" aria-label="Abrir menú">
+            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="lg:hidden p-2 cursor-pointer hover:text-orange-electric transition-colors" aria-label="Abrir menú">
               {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
             <button onClick={() => { closeProductDetail(); setSelectedNavCategory('Inicio'); setSearchQuery(''); }} className="flex items-center gap-2 cursor-pointer z-10 focus:outline-none" aria-label="VÉRTICE — Ir al inicio">
               <span className="font-display font-black text-2xl tracking-tighter hover:text-orange-electric transition-colors uppercase">VÉRTICE<span className="text-orange-electric text-3xl leading-none">.</span></span>
             </button>
-            <div className="hidden md:flex items-center gap-7 text-xs font-display font-bold uppercase tracking-widest">
+            <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs font-display font-bold uppercase tracking-widest">
               <button onClick={() => { closeProductDetail(); setSelectedNavCategory('Inicio'); }} className={`transition-all duration-200 relative py-2 ${isDarkMode ? 'text-neutral-400 hover:text-white' : 'text-neutral-600 hover:text-black'}`}>Inicio</button>
               <MegaMenu isDarkMode={isDarkMode} selectedNavCategory={selectedNavCategory} onSelectCategory={(cat) => { closeProductDetail(); setSelectedNavCategory(cat); }} />
               {['Nuevos', 'Ofertas', 'Colecciones'].map((cat) => (
@@ -786,7 +786,7 @@ export default function App() {
                 {isDarkMode ? <Sun size={17} className="text-amber-400" /> : <Moon size={17} />}
               </NavIconButton>
               <NavIconButton onClick={() => setIsTrackingOpen(true)} tooltip="Rastrear pedido" isDarkMode={isDarkMode}><Truck size={17} /></NavIconButton>
-              <NavIconButton onClick={() => setIsFavoritesOpen(true)} tooltip="Favoritos" isDarkMode={isDarkMode} className="hidden md:flex">
+              <NavIconButton onClick={() => setIsFavoritesOpen(true)} tooltip="Favoritos" isDarkMode={isDarkMode} className="hidden lg:flex">
                 <Heart size={17} className={favorites.length > 0 ? 'fill-orange-electric text-orange-electric' : ''} />
                 {favorites.length > 0 && <span className="absolute -top-0.5 -right-0.5 bg-orange-electric text-white font-black text-[8px] h-3.5 w-3.5 flex items-center justify-center">{favorites.length}</span>}
               </NavIconButton>
@@ -794,7 +794,7 @@ export default function App() {
                 <ShoppingBag size={17} />
                 {cart.length > 0 && <span className="absolute -top-0.5 -right-0.5 bg-orange-electric text-white font-black text-[8px] h-3.5 w-3.5 flex items-center justify-center">{cart.reduce((a, v) => a + v.quantity, 0)}</span>}
               </NavIconButton>
-              <div className="hidden md:flex items-center gap-1">
+              <div className="hidden lg:flex items-center gap-1">
                 {currentUser ? (
                   <UserDropdown user={currentUser} isDarkMode={isDarkMode} onLogout={handleLogout} onOpenAuth={() => { setAuthMode('login'); setIsAuthOpen(true); }} onOpenAdmin={currentUser.role === 'admin' ? () => navigate('/admin') : undefined} />
                 ) : (
@@ -1276,7 +1276,7 @@ export default function App() {
           {/* Mobile hamburger menu */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-current cursor-pointer hover:text-orange-electric transition-colors"
+            className="lg:hidden p-2 text-current cursor-pointer hover:text-orange-electric transition-colors"
             id="mobile-hamburger"
             aria-label="Abrir menú"
             aria-expanded={isMobileMenuOpen}
@@ -1297,7 +1297,7 @@ export default function App() {
           </button>
 
           {/* Center Links (Desktop Layout) */}
-          <div className="hidden md:flex items-center gap-7 text-xs font-display font-bold uppercase tracking-widest">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-xs font-display font-bold uppercase tracking-widest">
             
             {/* Inicio */}
             <button
@@ -1499,7 +1499,7 @@ export default function App() {
             </div>
 
             {/* GROUP 2: Theme + Tracking (desktop only) */}
-            <div className="hidden md:flex items-center gap-1 pr-3 mr-3 border-r border-neutral-200 dark:border-neutral-800">
+            <div className="hidden lg:flex items-center gap-1 pr-3 mr-3 border-r border-neutral-200 dark:border-neutral-800">
               <NavIconButton
                 onClick={() => setIsDarkMode(!isDarkMode)}
                 tooltip={isDarkMode ? 'Modo claro' : 'Modo oscuro'}
@@ -1527,7 +1527,7 @@ export default function App() {
                 tooltip={favorites.length > 0 ? `${favorites.length} favorito${favorites.length > 1 ? 's' : ''}` : 'Favoritos'}
                 isDarkMode={isDarkMode}
                 id="favorites-toggle-btn"
-                className="hidden md:flex"
+                className="hidden lg:flex"
               >
                 <Heart size={17} className={favorites.length > 0 ? 'fill-orange-electric text-orange-electric' : ''} />
                 {favorites.length > 0 && (
@@ -1554,7 +1554,7 @@ export default function App() {
             </div>
 
             {/* GROUP 4: User + Admin (desktop only) */}
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden lg:flex items-center gap-1">
               {currentUser ? (
                 <UserDropdown
                   user={currentUser}
