@@ -1,0 +1,6 @@
+{
+  "name": "VÉRTICE",
+  "description": "Tienda online de ropa premium con diseño minimalista inspirado en Nike, Koaj, Adidas y Zara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

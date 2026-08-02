@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --color-orange-electric: #FF6B00;
+  --color-gold-premium: #d4af37;
+  --color-dark-deep: #0A0A0A;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+/* Base resets & styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-color: #FFFFFF;
+}
+
+/* Premium custom scrollbar matching theme */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF6B00;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e05e00;
+}
+
+/* Pulsing accent anim */
+@keyframes neonGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(255, 107, 0, 0.4), 0 0 16px rgba(255, 107, 0, 0.2);
+  }
+  50% {
+    text-shadow: 0 0 16px rgba(255, 107, 0, 0.7), 0 0 32px rgba(255, 107, 0, 0.3);
+  }
+}
+
+.text-neon-glow {
+  animation: neonGlow 2s infinite ease-in-out;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(200%); }
+}

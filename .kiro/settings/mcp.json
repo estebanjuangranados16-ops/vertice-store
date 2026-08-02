@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "figma": {
+      "command": "npx",
+      "args": ["-y", "figma-developer-mcp", "--stdio"],
+      "env": {
+        "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "get_design_context",
+        "get_screenshot",
+        "get_metadata",
+        "get_variable_defs"
+      ]
+    }
+  }
+}
