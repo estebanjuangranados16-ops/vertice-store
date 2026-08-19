@@ -1,20 +1,57 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# VÉRTICE — Tienda de Ropa Premium
 
-# Run and deploy your AI Studio app
+E-commerce de moda con experiencia de compra fluida, panel de administración y pagos integrados.
 
-This contains everything you need to run your app locally.
+## Stack
 
-View your app in AI Studio: https://ai.studio/apps/5b3494e4-c790-4b48-8881-e7b0c419e7a9
+- **Frontend:** React 19 + TypeScript + Vite
+- **Estilos:** Tailwind CSS v4
+- **Backend/DB:** Supabase (Auth, PostgreSQL, Storage)
+- **Pagos:** Wompi
+- **Deploy:** Vercel
 
-## Run Locally
+## Características
 
-**Prerequisites:**  Node.js
+- Catálogo con filtros, búsqueda y vista rápida de productos
+- Carrito persistente y lista de favoritos
+- Autenticación de usuarios (registro, login, recuperación de contraseña)
+- Checkout con simulador de pagos (Wompi)
+- Panel de administración con gestión de productos, órdenes y cupones
+- Seguimiento de pedidos en tiempo real
+- Generación de facturas en PDF
+- Diseño responsive con animaciones (Motion)
+- Notificaciones de escritorio para administradores
 
+## Instalación local
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+```
+
+Crea un archivo `.env` basado en `.env.example` y completa las variables:
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+```bash
+npm run dev
+```
+
+## Scripts
+
+| Comando | Descripción |
+|---|---|
+| `npm run dev` | Servidor de desarrollo |
+| `npm run build` | Build de producción |
+| `npm run preview` | Preview del build |
+| `npm run lint` | Verificación de tipos TypeScript |
+
+## Base de datos
+
+Las migraciones de Supabase están en `/supabase/migrations`. Para aplicarlas, usa la CLI de Supabase:
+
+```bash
+supabase db push
+```
